@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|c:\\users\\hp\\onedrive\\desktop\\tareitas o cositas as\u00ED\\proyecto final\\proyectofinal\\principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|solutionrelative:principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|c:\\users\\hp\\onedrive\\desktop\\tareitas o cositas as\u00ED\\proyecto final\\proyectofinal\\funciones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|solutionrelative:funciones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|c:\\users\\hp\\onedrive\\desktop\\tareitas o cositas as\u00ED\\proyecto final\\proyectofinal\\estudiantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|solutionrelative:estudiantes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|c:\\users\\hp\\onedrive\\desktop\\tareitas o cositas as\u00ED\\proyecto final\\proyectofinal\\principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CB60542-8E16-4D7A-B8AC-6700BD5D7A14}|ProyectoFinal.csproj|solutionrelative:principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,11 +18,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Principal.cs",
               "DocumentMoniker": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\Principal.cs",
               "RelativeDocumentMoniker": "Principal.cs",
@@ -35,13 +35,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Estudiantes.cs",
-              "DocumentMoniker": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\Estudiantes.cs",
-              "RelativeDocumentMoniker": "Estudiantes.cs",
-              "ToolTip": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\Estudiantes.cs",
-              "RelativeToolTip": "Estudiantes.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "Funciones.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\Funciones.cs",
+              "RelativeDocumentMoniker": "Funciones.cs",
+              "ToolTip": "C:\\Users\\HP\\OneDrive\\Desktop\\Tareitas o cositas as\u00ED\\Proyecto final\\ProyectoFinal\\Funciones.cs",
+              "RelativeToolTip": "Funciones.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T04:32:31.782Z",
               "EditorCaption": ""
