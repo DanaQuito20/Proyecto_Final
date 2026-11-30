@@ -1,0 +1,7 @@
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\bin\Debug\ProyectoFinal.exe.config
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\bin\Debug\ProyectoFinal.exe
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\bin\Debug\ProyectoFinal.pdb
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\obj\Debug\ProyectoFinal.csproj.AssemblyReference.cache
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\obj\Debug\ProyectoFinal.csproj.CoreCompileInputs.cache
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\obj\Debug\ProyectoFinal.exe
+C:\Users\HP\OneDrive\Desktop\Tareitas o cositas así\ProyectoFinal\obj\Debug\ProyectoFinal.pdb

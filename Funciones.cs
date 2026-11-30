@@ -1,203 +1,137 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace ProyectoFinal
 {
     internal class Funciones
     {
-        // Lista general de estudiantes
-        static List<string[]> estudiantes = new List<string[]>();
+        static int[] Codigos = new int[0];
+        static string[] Nombres = new string[0];
+        static int cantidad = 0;
 
-        // F1: INGRESAR ESTUDIANTE
         public static void IngresarEstudiante()
         {
-            string codigo;
-            string nombre;
-            string apellido;
+            string nombre, continuar; int codigo;
 
-            Console.WriteLine("\n--- INGRESAR ESTUDIANTE ---");
-
-            Console.Write("Ingrese codigo: ");
-            codigo = Console.ReadLine() ?? "";
-
-            if (codigo == "")
+            do
             {
-                Console.WriteLine("El codigo no puede estar vacio.");
-                return;
-            }
-
-            foreach (string[] estudiante in estudiantes)
-            {
-                if (estudiante[0].Equals(codigo,
-                    StringComparison.OrdinalIgnoreCase))
+                do
                 {
-                    Console.WriteLine("El codigo ya esta registrado.");
-                    return;
-                }
-            }
+                    Console.Write("\nIngrese el nombre completo del estudiante: ");
+                    nombre = (Console.ReadLine() ?? "").ToUpper();
 
-            Console.Write("Ingrese nombre: ");
-            nombre = Console.ReadLine() ?? "";
+                    if (nombre == "") Console.WriteLine("Error. El nombre no puede estar vacío.");
+                } while (nombre == "");
 
-            if (nombre == "")
-            {
-                Console.WriteLine("El nombre no puede estar vacio.");
-                return;
-            }
+                do
+                {
+                    Console.Write("Ingrese el código del estudiante: N00");
+                    if (int.TryParse(Console.ReadLine(), out codigo) && codigo >= 100000 && codigo <= 999999) break;
+                    else Console.WriteLine("Error. Ingrese un código válido.");
+                } while (true);
 
-            Console.Write("Ingrese apellido: ");
-            apellido = Console.ReadLine() ?? "";
+                Array.Resize(ref Codigos, Codigos.Length + 1); Codigos[cantidad] = codigo;
+                Array.Resize(ref Nombres, Nombres.Length + 1); Nombres[cantidad] = nombre;
+                cantidad++;
 
-            if (apellido == "")
-            {
-                Console.WriteLine("El apellido no puede estar vacio.");
-                return;
-            }
+                Console.WriteLine("¡Estudiante registrado con éxito!");
 
-            string[] estudianteNuevo = { codigo, nombre, apellido };
+                do
+                {
+                    Console.Write("\n¿Desea ingresar otro estudiante? (SI / NO): ");
+                    continuar = (Console.ReadLine() ?? "").ToUpper().Trim();
 
-            estudiantes.Add(estudianteNuevo);
-
-            Console.WriteLine("\nEstudiante registrado correctamente.");
+                    if (continuar != "SI" && continuar != "NO") Console.WriteLine("Error. Ingrese solo SI o NO.\n");
+                } while (continuar != "SI" && continuar != "NO");
+            } while (continuar == "SI");
         }
 
-        // F2: ELIMINAR ESTUDIANTE
-        public static void EliminarEstudiante()
-        {
-            string codigo;
-            bool encontrado = false;
-
-            Console.WriteLine("\n--- ELIMINAR ESTUDIANTE ---");
-
-            Console.Write("Ingrese el codigo del estudiante: ");
-            codigo = Console.ReadLine() ?? "";
-
-            for (int i = 0; i < estudiantes.Count; i++)
-            {
-                if (estudiantes[i][0].Equals(codigo,
-                    StringComparison.OrdinalIgnoreCase))
-                {
-                    estudiantes.RemoveAt(i);
-                    encontrado = true;
-
-                    Console.WriteLine("\nEstudiante eliminado correctamente.");
-                    break;
-                }
-            }
-
-            if (encontrado == false)
-            {
-                Console.WriteLine("\nNo se encontro el estudiante.");
-            }
-        }
-
-        // F3: MOSTRAR ESTUDIANTES
         public static void MostrarEstudiantes()
         {
-            Console.WriteLine("\n--- LISTA DE ESTUDIANTES ---");
-
-            if (estudiantes.Count == 0)
+            Console.WriteLine("\nPosición\tNombres\t\tCódigos");
+            for (int i = 0; i < Nombres.Length; i++)
             {
-                Console.WriteLine("No hay estudiantes registrados.");
-            }
-            else
-            {
-                foreach (string[] estudiante in estudiantes)
-                {
-                    Console.WriteLine("----------------------------");
-                    Console.WriteLine("Codigo: " + estudiante[0]);
-                    Console.WriteLine("Nombre: " + estudiante[1]);
-                    Console.WriteLine("Apellido: " + estudiante[2]);
-                }
-
-                Console.WriteLine("----------------------------");
-                Console.WriteLine("Total de estudiantes: "
-                    + estudiantes.Count);
+                Console.WriteLine($"* {i + 1}\t\t* {Nombres[i]}\t\t* {Codigos[i]}");
             }
         }
 
-        // F4: MODIFICAR ESTUDIANTE
-        public static void ModificarEstudiante()
+        public static void EliminarEstudiante(string nombre, int codigo)
         {
-            string codigo;
-            bool encontrado = false;
+            int indiceN = Array.IndexOf(Nombres, nombre); int indiceC = Array.IndexOf(Codigos, codigo); string continuar;
 
-            Console.WriteLine("\n--- MODIFICAR ESTUDIANTE ---");
-
-            Console.Write("Ingrese el codigo del estudiante: ");
-            codigo = Console.ReadLine() ?? "";
-
-            for (int i = 0; i < estudiantes.Count; i++)
+            do
             {
-                if (estudiantes[i][0].Equals(codigo,
-                    StringComparison.OrdinalIgnoreCase))
+                if (indiceN != -1 && indiceC != -1)
                 {
-                    encontrado = true;
-
-                    Console.WriteLine("\nEstudiante encontrado.");
-                    Console.WriteLine("Nombre actual: " + estudiantes[i][1]);
-                    Console.WriteLine("Apellido actual: " + estudiantes[i][2]);
-
-                    Console.Write("\nIngrese el nuevo nombre: ");
-                    string nuevoNombre = Console.ReadLine() ?? "";
-
-                    Console.Write("Ingrese el nuevo apellido: ");
-                    string nuevoApellido = Console.ReadLine() ?? "";
-
-                    if (nuevoNombre == "" || nuevoApellido == "")
-                    {
-                        Console.WriteLine("\nLos datos no pueden estar vacios.");
-                        return;
-                    }
-
-                    estudiantes[i][1] = nuevoNombre;
-                    estudiantes[i][2] = nuevoApellido;
-
-                    Console.WriteLine("\nEstudiante modificado correctamente.");
-                    break;
+                    for (int i = indiceN; i < Nombres.Length - 1; i++) Nombres[i] = Nombres[i + 1];
+                    Array.Resize(ref Nombres, Nombres.Length - 1);
+                    for (int i = indiceC; i < Codigos.Length - 1; i++) Codigos[i] = Codigos[i + 1];
+                    Array.Resize(ref Codigos, Codigos.Length - 1);
+                    cantidad--;
+                    Console.WriteLine("¡Estudiante eliminado con éxito!");
                 }
-            }
+                else Console.WriteLine("El estudiante no existe en el arreglo.");
 
-            if (encontrado == false)
-            {
-                Console.WriteLine("\nNo se encontro el estudiante.");
-            }
+                do
+                {
+                    Console.Write("\n¿Desea eliminar otra edad? (SI / NO): ");
+                    continuar = (Console.ReadLine() ?? "").ToUpper().Trim();
+                    if (continuar != "SI" && continuar != "NO") Console.WriteLine("Error. Ingrese solo SI o NO.\n");
+                } while (continuar != "SI" && continuar != "NO");
+            } while (continuar == "SI");
         }
 
-        // F5: BUSCAR ESTUDIANTE
         public static void BuscarEstudiante()
         {
-            string codigo;
-            bool encontrado = false;
+            string nombre; int codigo; string opcion, continuar;
 
-            Console.WriteLine("\n--- BUSCAR ESTUDIANTE ---");
-
-            Console.Write("Ingrese el codigo del estudiante: ");
-            codigo = Console.ReadLine() ?? "";
-
-            foreach (string[] estudiante in estudiantes)
+            do
             {
-                if (estudiante[0].Equals(codigo,
-                    StringComparison.OrdinalIgnoreCase))
+                do
                 {
-                    encontrado = true;
+                   Console.Write("¿Desea buscar por nombre o código? (N / C): ");
+                   opcion = (Console.ReadLine() ?? "").ToUpper().Trim();
+                   if (opcion != "N" && opcion != "C") Console.WriteLine("Error. Ingrese solo N o C.\n");
+                } while (opcion != "N" && opcion != "C");
 
-                    Console.WriteLine("\nESTUDIANTE REGISTRADO");
-                    Console.WriteLine("----------------------------");
-                    Console.WriteLine("Codigo: " + estudiante[0]);
-                    Console.WriteLine("Nombre: " + estudiante[1]);
-                    Console.WriteLine("Apellido: " + estudiante[2]);
-                    Console.WriteLine("----------------------------");
+                switch (opcion)
+                {
+                    case "N":
+                        do
+                        {
+                            Console.Write("\nIngrese el nombre completo del estudiante a buscar: ");
+                            nombre = (Console.ReadLine() ?? "").ToUpper();
+                            if (nombre == "") Console.WriteLine("Error. El nombre no puede estar vacío.");
+                        } while (nombre == "");
 
-                    break;
+                        int indiceN = Array.IndexOf(Nombres, nombre);
+                        if (indiceN != -1) Console.WriteLine($"\nEstudiante encontrado:\nNombre: {Nombres[indiceN]}\nCódigo: {Codigos[indiceN]}");
+                        else Console.WriteLine("El estudiante no existe en el arreglo.");
+                        break;
+                    case "C":
+                        do
+                        {
+                            Console.Write("Ingrese el código del estudiante a buscar: N00");
+                            if (int.TryParse(Console.ReadLine(), out codigo) && codigo >= 100000 && codigo <= 999999) break;
+                            else Console.WriteLine("Error. Ingrese un código válido.");
+                        } while (true);
+
+                        int indiceC = Array.IndexOf(Codigos, codigo);
+                        if (indiceC != -1) Console.WriteLine($"\nEstudiante encontrado:\nNombre: {Nombres[indiceC]}\nCódigo: {Codigos[indiceC]}");
+                        else Console.WriteLine("El estudiante no existe en el arreglo.");
+                        break;
                 }
-            }
 
-            if (encontrado == false)
-            {
-                Console.WriteLine("\nEl estudiante no se encuentra registrado.");
-            }
+                do
+                {
+                    Console.Write("\n¿Desea buscar otro estudiante? (SI / NO): ");
+                    continuar = (Console.ReadLine() ?? "").ToUpper().Trim();
+                    if (continuar != "SI" && continuar != "NO") Console.WriteLine("Error. Ingrese solo SI o NO.\n");
+                } while (continuar != "SI" && continuar != "NO");
+            } while (continuar == "SI");
         }
     }
 }
