@@ -27,7 +27,7 @@ namespace ProyectoFinal
                 do
                 {
                     Console.Write("Ingrese una opción: ");
-                    if (int.TryParse(Console.ReadLine(), out opcion) && opcion >= 0 && opcion <= 5) break;
+                    if (int.TryParse(Console.ReadLine(), out opcion) && opcion >= 0 && opcion <= 4) break;
                     else Console.WriteLine("Error. Ingrese un número del 0 al 5.\n");
                 } while (true);
 
@@ -74,7 +74,7 @@ namespace ProyectoFinal
                 } while (continuar != "SI" && continuar != "NO");
                 Console.Clear();
 
-            } while (opcion != 6);
+            } while (continuar == "SI" && opcion != 0);
         }
     }
 }
