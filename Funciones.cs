@@ -77,7 +77,7 @@ namespace ProyectoFinal
 
                 do
                 {
-                    Console.Write("\n¿Desea eliminar otra edad? (SI / NO): ");
+                    Console.Write("\n¿Desea eliminar otro estudiante? (SI / NO): ");
                     continuar = (Console.ReadLine() ?? "").ToUpper().Trim();
                     if (continuar != "SI" && continuar != "NO") Console.WriteLine("Error. Ingrese solo SI o NO.\n");
                 } while (continuar != "SI" && continuar != "NO");
