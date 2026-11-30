@@ -19,9 +19,8 @@ namespace ProyectoFinal
                 Console.WriteLine("================================");
                 Console.WriteLine("1. Ingresar estudiante");
                 Console.WriteLine("2. Mostrar estudiantes");
-                Console.WriteLine("3. Modificar estudiante");
-                Console.WriteLine("4. Eliminar estudiante");
-                Console.WriteLine("5. Buscar estudiante");
+                Console.WriteLine("3. Eliminar estudiante");
+                Console.WriteLine("4. Buscar estudiante");
                 Console.WriteLine("0. Salir");
                 Console.WriteLine("================================");
 
@@ -38,9 +37,7 @@ namespace ProyectoFinal
 
                     case 2: Funciones.MostrarEstudiantes(); break;
 
-                    //case 3: Funciones.ModificarEstudiante(); break;
-
-                    case 4:
+                    case 3:
                         string nombre; int codigo;
                         do
                         {
@@ -59,7 +56,7 @@ namespace ProyectoFinal
 
                         Funciones.EliminarEstudiante(nombre, codigo); break;
 
-                    case 5:
+                    case 4:
                         Funciones.BuscarEstudiante();
                         break;
 
